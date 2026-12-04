@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 17th Birthday Emaan 🏹💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #2b091c 0%, #16040e 65%, #0a0106 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    position: relative;
+  }
+
+  /* Ambient glowing fireflies */
+  .firefly {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatGlow linear infinite;
+  }
+
+  @keyframes floatGlow {
+    0% { transform: translateY(105vh) scale(0.4); opacity: 0; }
+    30% { opacity: 0.9; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+  }
+
+  /* Sound Badge */
+  .sound-pill {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 182, 213, 0.35);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    letter-spacing: 0.8px;
+    color: #ffd6e7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* STAGE 1: Bow & Arrow Canvas */
+  #stage1 {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    cursor: pointer;
+    transition: opacity 0.6s ease;
+  }
+
+  #bowCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .shoot-prompt {
+    position: absolute;
+    bottom: 11%;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .shoot-prompt h2 {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ff85b3;
+    text-shadow: 0 0 18px rgba(255, 64, 136, 0.8);
+    animation: pulseGlow 1.5s infinite;
+  }
+
+  .shoot-prompt p {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: #ffd1e3;
+    opacity: 0.8;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  /* STAGE 2: Pink & Gold Cinematic Reveal */
+  #stage2 {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #ff2a7a 0%, #b80d52 55%, #4a0421 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+    padding: 20px;
+  }
+
+  #stage2.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ring-burst {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 4px solid #ffe066;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  #stage2.active .ring-burst {
+    animation: expandRing 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes expandRing {
+    0% { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(14); opacity: 0; }
+  }
+
+  .make-wish {
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ffe8a3;
+    margin-bottom: 12px;
+    opacity: 0;
+  }
+
+  #stage2.active .make-wish {
+    animation: fadeUp 0.8s forwards 0.25s;
+  }
+
+  .bday-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8.5vw, 5.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    background: linear-gradient(to bottom, #ffffff 25%, #ffe6f0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 12px 28px rgba(60, 0, 25, 0.55));
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  #stage2.active .bday-main {
+    animation: popScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s;
+  }
+
+  .emaan-gold {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.6rem, 10vw, 6.4rem);
+    color: #ffd166;
+    text-shadow: 0 0 25px rgba(255, 209, 102, 0.75), 0 8px 20px rgba(0,0,0,0.4);
+    margin-top: 4px;
+    opacity: 0;
+  }
+
+  #stage2.active .emaan-gold {
+    animation: popScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.8s;
+  }
+
+  .sub-celebrate {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    color: #ffe3ee;
+    letter-spacing: 1px;
+    opacity: 0;
+  }
+
+  #stage2.active .sub-celebrate {
+    animation: fadeUp 0.8s forwards 1.2s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popScale {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* STAGE 3: Radiant Heart Blossom Tree & BFF Card */
+  #stage3 {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 70% 45%, #3d0d27 0%, #1d0512 60%, #0d0208 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    padding: 30px 6%;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.1s ease;
+  }
+
+  #stage3.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .card-box {
+    max-width: 470px;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 158, 197, 0.28);
+    border-radius: 24px;
+    padding: 28px 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(255, 77, 141, 0.12);
+    animation: slideCard 1.1s ease forwards;
+  }
+
+  .pill-date {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff2a7a, #ff758f);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(255, 42, 122, 0.45);
+  }
+
+  .cursive-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.8rem, 6vw, 4.1rem);
+    color: #ff85b3;
+    text-shadow: 0 0 20px rgba(255, 105, 165, 0.5);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .wish-paragraph {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: #f8dce6;
+    font-weight: 300;
+  }
+
+  .wish-paragraph strong {
+    color: #ffd166;
+    font-weight: 600;
+  }
+
+  .replay-btn {
+    margin-top: 20px;
+    background: transparent;
+    border: 1px solid #ff85b3;
+    color: #ffb3d1;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .replay-btn:hover {
+    background: #ff2a7a;
+    color: #fff;
+    border-color: #ff2a7a;
+    box-shadow: 0 0 15px rgba(255, 42, 122, 0.6);
+  }
+
+  .tree-wrap {
+    width: 480px;
+    height: 480px;
+    max-width: 94vw;
+    max-height: 55vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #treeCanvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes slideCard {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 860px) {
+    #stage3 {
+      flex-direction: column-reverse;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .tree-wrap { height: 290px; }
+    .card-box { padding: 20px; }
+    .wish-paragraph { font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sound-pill">🔊 Tap screen with sound ON</div>
+
+  <!-- STAGE 1: Bow & Arrow Shooting Heart -->
+  <div id="stage1" onclick="triggerArrowShot()">
+    <canvas id="bowCanvas"></canvas>
+    <div class="shoot-prompt">
+      <h2>🏹 Tap to Shoot the Arrow, Emaan ✨</h2>
+      <p>31st December • Unlocking Chapter 17</p>
+    </div>
+  </div>
+
+  <!-- STAGE 2: Grand Burst Reveal -->
+  <div id="stage2">
+    <div class="ring-burst"></div>
+    <div class="make-wish">Make a wish... ✨</div>
+    <div class="bday-main">Happy 17th Birthday</div>
+    <div class="emaan-gold">Emaan</div>
+    <div class="sub-celebrate">For someone worth celebrating • 31st December 💖</div>
+  </div>
+
+  <!-- STAGE 3: Glowing Heart Tree + BFF Card -->
+  <div id="stage3">
+    <div class="card-box">
+      <div class="pill-date">31 DEC • SWEET 17</div>
+      <div class="cursive-title">Happy Birthday, Emaan!</div>
+      <div class="wish-paragraph">
+        To my closest bestfriend — the whole world counts down to midnight on <strong>31st December</strong>, 
+        but for me, this day has always been special because it's <strong>your birthday</strong>. <br><br>
+        Welcome to <strong>17</strong>! May your year sparkle with endless laughter, late-night talks, 
+        unforgettable memories, and every dream your heart chases. Stay my forever bestie! 💕✨
+      </div>
+      <button class="replay-btn" onclick="location.reload()">↻ Replay Animation</button>
+    </div>
+
+    <div class="tree-wrap">
+      <canvas id="treeCanvas" width="600" height="600"></canvas>
+    </div>
+  </div>
+
+<script>
+  // Ambient floating lights
+  const glowColors = ['#ff2a7a', '#ff85b3', '#ffd166', '#ff4d8d'];
+  for (let i = 0; i < 28; i++) {
+    const f = document.createElement('div');
+    f.className = 'firefly';
+    const size = 3 + Math.random() * 5;
+    f.style.width = size + 'px';
+    f.style.height = size + 'px';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.background = glowColors[Math.floor(Math.random() * glowColors.length)];
+    f.style.boxShadow = `0 0 10px ${f.style.background}`;
+    f.style.animationDuration = (5 + Math.random() * 6) + 's';
+    f.style.animationDelay = (Math.random() * 4) + 's';
+    document.body.appendChild(f);
+  }
+
+  /* =========================================================
+     BUILT-IN WEB AUDIO SYNTHESIZER (No external mp3 needed!)
+     ========================================================= */
+  let audioCtx;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  // 1. Bow stretch + Arrow Whoosh sound
+  function playArrowSound() {
+    initAudio();
+    const now = audioCtx.currentTime;
+
+    // String twang
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.45);
+
+    gain.gain.setValueAtTime(0.28, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.45);
+  }
+
+  // 2. Heart Hit Pop + Magical Chime
+  function playHeartHitSound() {
+    initAudio();
+    const now = audioCtx.currentTime;
+
+    // Pop bass thump
+    const popOsc = audioCtx.createOscillator();
+    const popGain = audioCtx.createGain();
+    popOsc.type = 'sine';
+    popOsc.frequency.setValueAtTime(240, now);
+    popOsc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
+    popGain.gain.setValueAtTime(0.45, now);
+    popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    popOsc.connect(popGain);
+    popGain.connect(audioCtx.destination);
+    popOsc.start(now);
+    popOsc.stop(now + 0.25);
+
+    // Sparkling Arpeggio Chimes
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    notes.forEach((freq, idx) => {
+      const chime = audioCtx.createOscillator();
+      const cGain = audioCtx.createGain();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+      cGain.gain.setValueAtTime(0.001, now + idx * 0.08);
+      cGain.gain.linearRampToValueAtTime(0.18, now + idx * 0.08 + 0.03);
+      cGain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 0.9);
+
+      chime.connect(cGain);
+      cGain.connect(audioCtx.destination);
+      chime.start(now + idx * 0.08);
+      chime.stop(now + idx * 0.08 + 0.9);
+    });
+  }
+
+  // 3. Soft Music Box "Happy Birthday" Melody
+  function playBirthdayMelody() {
+    initAudio();
+    const now = audioCtx.currentTime + 0.2;
+    // Notes: Happy Birthday to You (in C Major)
+    const melody = [
+      { f: 261.63, d: 0.35, t: 0.0 },  // Hap-
+      { f: 261.63, d: 0.25, t: 0.4 },  // py
+      { f: 293.66, d: 0.6,  t: 0.7 },  // Birth-
+      { f: 261.63, d: 0.6,  t: 1.35 }, // day
+      { f: 349.23, d: 0.6,  t: 2.0 },  // to
+      { f: 329.63, d: 1.1,  t: 2.65 }, // you
+
+      { f: 261.63, d: 0.35, t: 3.9 },  // Hap-
+      { f: 261.63, d: 0.25, t: 4.3 },  // py
+      { f: 293.66, d: 0.6,  t: 4.6 },  // Birth-
+      { f: 261.63, d: 0.6,  t: 5.25 }, // day
+      { f: 392.00, d: 0.6,  t: 5.9 },  // to
+      { f: 349.23, d: 1.1,  t: 6.55 }, // E-maan!
+
+      { f: 261.63, d: 0.35, t: 7.8 },  // Hap-
+      { f: 261.63, d: 0.25, t: 8.2 },  // py
+      { f: 523.25, d: 0.6,  t: 8.5 },  // Birth-
+      { f: 440.00, d: 0.6,  t: 9.15 }, // day
+      { f: 349.23, d: 0.55, t: 9.8 },  // dear
+      { f: 329.63, d: 0.55, t: 10.4 }, // best-
+      { f: 293.66, d: 1.0,  t: 11.0 }, // friend
+
+      { f: 466.16, d: 0.35, t: 12.2 }, // Hap-
+      { f: 466.16, d: 0.25, t: 12.6 }, // py
+      { f: 440.00, d: 0.6,  t: 12.9 }, // Birth-
+      { f: 349.23, d: 0.6,  t: 13.55 },// day
+      { f: 392.00, d: 0.6,  t: 14.2 }, // to
+      { f: 349.23, d: 1.3,  t: 14.85 } // you!
+    ];
+
+    melody.forEach(note => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(note.f, now + note.t);
+
+      gain.gain.setValueAtTime(0.001, now + note.t);
+      gain.gain.linearRampToValueAtTime(0.14, now + note.t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + note.t + note.d + 0.35);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + note.t);
+      osc.stop(now + note.t + note.d + 0.35);
+    });
+  }
+
+  /* =========================================================
+     STAGE 1: BOW & ARROW ANIMATION ON CANVAS
+     ========================================================= */
+  const bowCanvas = document.getElementById('bowCanvas');
+  const bCtx = bowCanvas.getContext('2d');
+
+  function resizeBowCanvas() {
+    bowCanvas.width = window.innerWidth;
+    bowCanvas.height = window.innerHeight;
+  }
+  resizeBowCanvas();
+  window.addEventListener('resize', resizeBowCanvas);
+
+  let shotTriggered = false;
+  let bowPull = 0;        // 0 to 1 pull back
+  let arrowFlying = false;
+  let arrowProgress = 0;  // 0 to 1 travel to heart
+  let heartHit = false;
+  let burstParticles = [];
+  let trailParticles = [];
+  let pulseTime = 0;
+
+  function drawHeartPath(ctx, x, y, size) {
+    ctx.beginPath();
+    const top = size * 0.3;
+    ctx.moveTo(x, y + top);
+    ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + top);
+    ctx.bezierCurveTo(x - size / 2, y + (size + top) / 2, x, y + (size + top) / 1.4, x, y + size);
+    ctx.bezierCurveTo(x, y + (size + top) / 1.4, x + size / 2, y + (size + top) / 2, x + size / 2, y + top);
+    ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + top);
+    ctx.closePath();
+  }
+
+  function triggerArrowShot() {
+    if (shotTriggered) return;
+    shotTriggered = true;
+    initAudio();
+  }
+
+  function animateStage1() {
+    bCtx.clearRect(0, 0, bowCanvas.width, bowCanvas.height);
+    pulseTime += 0.06;
+
+    const w = bowCanvas.width;
+    const h = bowCanvas.height;
+    const isMobile = w < 650;
+
+    // Positions of Bow (left/bottom-left) and Target Heart (right/upper-right)
+    const bowX = isMobile ? w * 0.24 : w * 0.28;
+    const bowY = isMobile ? h * 0.62 : h * 0.54;
+    const heartX = isMobile ? w * 0.74 : w * 0.70;
+    const heartY = isMobile ? h * 0.34 : h * 0.42;
+
+    const aimAngle = Math.atan2(heartY - bowY, heartX - bowX);
+
+    // Update bow pull & arrow flight
+    if (shotTriggered && !arrowFlying && !heartHit) {
+      bowPull += 0.07;
+      if (bowPull >= 1) {
+        bowPull = 1;
+        arrowFlying = true;
+        playArrowSound();
+      }
+    }
+
+    if (arrowFlying && !heartHit) {
+      arrowProgress += 0.065;
+      bowPull = Math.max(0, bowPull - 0.18); // bow string snaps back
+
+      // Add golden sparkle trail behind arrow
+      const curAx = bowX + (heartX - bowX) * arrowProgress;
+      const curAy = bowY + (heartY - bowY) * arrowProgress;
+      for (let i = 0; i < 3; i++) {
+        trailParticles.push({
+          x: curAx + (Math.random() - 0.5) * 10,
+          y: curAy + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: (Math.random() - 0.5) * 1.5,
+          life: 1,
+          color: Math.random() > 0.4 ? '#ffd166' : '#ff66a3'
+        });
+      }
+
+      if (arrowProgress >= 1) {
+        arrowProgress = 1;
+        heartHit = true;
+        playHeartHitSound();
+
+        // Create explosion of mini hearts & sparks
+        for (let i = 0; i < 55; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2 + Math.random() * 8;
+          burstParticles.push({
+            x: heartX,
+            y: heartY + 25,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 8 + Math.random() * 14,
+            life: 1,
+            color: glowColors[Math.floor(Math.random() * glowColors.length)]
+          });
+        }
+
+        // Transition to Stage 2 after burst
+        setTimeout(() => {
+          document.getElementById('stage1').style.opacity = '0';
+          setTimeout(() => {
+            document.getElementById('stage1').style.display = 'none';
+            document.getElementById('stage2').classList.add('active');
+          }, 450);
+        }, 650);
+
+        // Transition to Stage 3 (Tree + Melody)
+        setTimeout(() => {
+          document.getElementById('stage2').style.opacity = '0';
+          document.getElementById('stage3').classList.add('active');
+          playBirthdayMelody();
+          setTimeout(() => {
+            document.getElementById('stage2').style.display = 'none';
+            growTree();
+          }, 600);
+        }, 4300);
+      }
+    }
+
+    // 1. Draw Target Glowing Heart (until hit)
+    if (!heartHit) {
+      const beat = 1 + Math.sin(pulseTime * 2) * 0.08;
+      const hSize = (isMobile ? 78 : 96) * beat;
+
+      bCtx.save();
+      bCtx.shadowColor = '#ff1e7a';
+      bCtx.shadowBlur = 35;
+      const grad = bCtx.createLinearGradient(heartX, heartY, heartX, heartY + hSize);
+      grad.addColorStop(0, '#ff4d94');
+      grad.addColorStop(1, '#c9004f');
+      bCtx.fillStyle = grad;
+      drawHeartPath(bCtx, heartX, heartY - hSize * 0.2, hSize);
+      bCtx.fill();
+      bCtx.restore();
+    }
+
+    // 2. Draw Golden Bow
+    bCtx.save();
+    bCtx.translate(bowX, bowY);
+    bCtx.rotate(aimAngle);
+
+    const bowRadius = isMobile ? 54 : 68;
+    const pullOffset = bowPull * 34;
+
+    // Bowstring
+    bCtx.beginPath();
+    bCtx.moveTo(0, -bowRadius);
+    bCtx.lineTo(-pullOffset, 0);
+    bCtx.lineTo(0, bowRadius);
+    bCtx.strokeStyle = '#ffe8a3';
+    bCtx.lineWidth = 2.2;
+    bCtx.stroke();
+
+    // Curved Golden Bow Arc
+    bCtx.beginPath();
+    bCtx.arc(-12, 0, bowRadius, -Math.PI * 0.46, Math.PI * 0.46);
+    bCtx.strokeStyle = '#ffd166';
+    bCtx.lineWidth = 6;
+    bCtx.lineCap = 'round';
+    bCtx.shadowColor = '#ffaa00';
+    bCtx.shadowBlur = 15;
+    bCtx.stroke();
+    bCtx.restore();
+
+    // 3. Draw Arrow (either nocked in bow or flying towards heart)
+    if (!heartHit) {
+      const startX = bowX - Math.cos(aimAngle) * pullOffset;
+      const startY = bowY - Math.sin(aimAngle) * pullOffset;
+      const curX = arrowFlying ? bowX + (heartX - bowX) * arrowProgress : startX;
+      const curY = arrowFlying ? bowY + (heartY + 15 - bowY) * arrowProgress : startY;
+
+      bCtx.save();
+      bCtx.translate(curX, curY);
+      bCtx.rotate(aimAngle);
+
+      const shaftLen = isMobile ? 65 : 85;
+      // Shaft
+      bCtx.beginPath();
+      bCtx.moveTo(-shaftLen * 0.4, 0);
+      bCtx.lineTo(shaftLen * 0.6, 0);
+      bC
